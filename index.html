@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Karanlığa hoş geldiniz. En korkutucu hikayeler, lanetli mekanlar ve karanlık sırlar burada sizi bekliyor." />
+  <title>Karanlık Kapı — Korku Dünyasına Giriş</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Cinzel+Decorative:wght@400;700;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Oswald:wght@300;400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Parçacık Arka Planı -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- Kan Damlaları -->
+  <div class="blood-drops" id="bloodDrops"></div>
+
+  <!-- Navigasyon -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand">
+      <span class="skull-icon">💀</span>
+      <span class="brand-text">KARANLIK KAPI</span>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" class="nav-link" onclick="closeMenu()">Ana Sayfa</a></li>
+      <li><a href="#stories" class="nav-link" onclick="closeMenu()">Hikayeler</a></li>
+      <li><a href="#gallery" class="nav-link" onclick="closeMenu()">Galeri</a></li>
+      <li><a href="#contact" class="nav-link" onclick="closeMenu()">İletişim</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Hero Bölümü -->
+  <section class="hero" id="home">
+    <div class="hero-overlay"></div>
+    <div class="fog-container">
+      <div class="fog fog-1"></div>
+      <div class="fog fog-2"></div>
+      <div class="fog fog-3"></div>
+    </div>
+    <div class="hero-content">
+      <div class="eyeball" id="eyeball">
+        <div class="pupil" id="pupil"></div>
+        <div class="eye-glow"></div>
+      </div>
+      <h1 class="hero-title glitch" data-text="KARANLIĞA HOŞ GELDİNİZ">KARANLIĞA HOŞ GELDİNİZ</h1>
+      <p class="hero-subtitle typewriter" id="typewriter"></p>
+      <div class="hero-buttons">
+        <a href="#stories" class="btn btn-primary" id="enterBtn">
+          <span class="btn-text">Karanlığa Gir</span>
+          <span class="btn-icon">🩸</span>
+        </a>
+        <a href="#gallery" class="btn btn-secondary">
+          <span class="btn-text">Galeriyi Gör</span>
+        </a>
+      </div>
+      <div class="scroll-hint">
+        <span class="scroll-text">Aşağı Kaydır</span>
+        <div class="scroll-arrow">↓</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- İstatistikler -->
+  <section class="stats-section">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-number" data-target="666">0</div>
+        <div class="stat-label">Lanetli Hikaye</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" data-target="13">0</div>
+        <div class="stat-label">Hayatta Kalan</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" data-target="999">0</div>
+        <div class="stat-label">Kaybolan Ruh</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" data-target="31">0</div>
+        <div class="stat-label">Lanetli Mekan</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hikayeler Bölümü -->
+  <section class="stories-section" id="stories">
+    <div class="section-header">
+      <div class="section-line"></div>
+      <h2 class="section-title">🕷️ Lanetli Hikayeler 🕷️</h2>
+      <div class="section-line"></div>
+    </div>
+    <p class="section-desc">Gece karanlığında yalnız okuyun. Sonuçlarından biz sorumlu değiliz...</p>
+
+    <div class="stories-grid">
+
+      <article class="story-card" id="story1" onclick="openStory('story1')">
+        <div class="story-card-inner">
+          <div class="story-front">
+            <div class="story-img-wrap">
+              <div class="story-img story-img-1">
+                <div class="story-img-overlay"></div>
+              </div>
+            </div>
+            <div class="story-meta">
+              <span class="story-tag">👁️ Paranormal</span>
+              <span class="story-reads">6.6K okuma</span>
+            </div>
+            <h3 class="story-title">Aynadan Bakan</h3>
+            <p class="story-excerpt">Aynaya her baktığımda bir saniye gecikmeli hareket ediyordu. Ta ki hareket etmeyi bırakana kadar...</p>
+            <div class="story-footer">
+              <span class="author">💀 Anonim</span>
+              <span class="read-btn">Okumaya Devam →</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-glow"></div>
+      </article>
+
+      <article class="story-card featured" id="story2" onclick="openStory('story2')">
+        <div class="featured-badge">⚠️ EN KORKUTUCU</div>
+        <div class="story-card-inner">
+          <div class="story-front">
+            <div class="story-img-wrap">
+              <div class="story-img story-img-2">
+                <div class="story-img-overlay"></div>
+              </div>
+            </div>
+            <div class="story-meta">
+              <span class="story-tag">🩸 Psikolojik</span>
+              <span class="story-reads">13K okuma</span>
+            </div>
+            <h3 class="story-title">Son Kat Komşum</h3>
+            <p class="story-excerpt">Üst katta hiç kimse yaşamıyordu. Ama her gece tam gece yarısı adımlar duyuluyordu...</p>
+            <div class="story-footer">
+              <span class="author">💀 Karanlık Kalem</span>
+              <span class="read-btn">Okumaya Devam →</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-glow"></div>
+      </article>
+
+      <article class="story-card" id="story3" onclick="openStory('story3')">
+        <div class="story-card-inner">
+          <div class="story-front">
+            <div class="story-img-wrap">
+              <div class="story-img story-img-3">
+                <div class="story-img-overlay"></div>
+              </div>
+            </div>
+            <div class="story-meta">
+              <span class="story-tag">🕯️ Hayalet</span>
+              <span class="story-reads">9.9K okuma</span>
+            </div>
+            <h3 class="story-title">Unutulmuş Mezarlık</h3>
+            <p class="story-excerpt">Haritada görünmeyen o mezarlığa girdiğimde, taşların üzerindeki isimlerden biri benim adımdı...</p>
+            <div class="story-footer">
+              <span class="author">💀 Gece Yazarı</span>
+              <span class="read-btn">Okumaya Devam →</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-glow"></div>
+      </article>
+
+      <article class="story-card" id="story4" onclick="openStory('story4')">
+        <div class="story-card-inner">
+          <div class="story-front">
+            <div class="story-img-wrap">
+              <div class="story-img story-img-4">
+                <div class="story-img-overlay"></div>
+              </div>
+            </div>
+            <div class="story-meta">
+              <span class="story-tag">🧿 Lanet</span>
+              <span class="story-reads">7.7K okuma</span>
+            </div>
+            <h3 class="story-title">Çocuğun Oyuncakları</h3>
+            <p class="story-excerpt">Boş evin bodrum katında bulunan oyuncaklar hiç kullanılmamış görünüyordu. Ama hepsi ısıktı...</p>
+            <div class="story-footer">
+              <span class="author">💀 Sessiz Yazar</span>
+              <span class="read-btn">Okumaya Devam →</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-glow"></div>
+      </article>
+
+      <article class="story-card" id="story5" onclick="openStory('story5')">
+        <div class="story-card-inner">
+          <div class="story-front">
+            <div class="story-img-wrap">
+              <div class="story-img story-img-5">
+                <div class="story-img-overlay"></div>
+              </div>
+            </div>
+            <div class="story-meta">
+              <span class="story-tag">🌑 Karanlık Ritüel</span>
+              <span class="story-reads">5.5K okuma</span>
+            </div>
+            <h3 class="story-title">Gece Yarısı Duası</h3>
+            <p class="story-excerpt">O eski duayı okuyunca hiçbir şey olmayacağını düşünmüştüm. Sabah aynadan baktığımda tanımadım kendimi...</p>
+            <div class="story-footer">
+              <span class="author">💀 Lanetli Ruh</span>
+              <span class="read-btn">Okumaya Devam →</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-glow"></div>
+      </article>
+
+      <article class="story-card" id="story6" onclick="openStory('story6')">
+        <div class="story-card-inner">
+          <div class="story-front">
+            <div class="story-img-wrap">
+              <div class="story-img story-img-6">
+                <div class="story-img-overlay"></div>
+              </div>
+            </div>
+            <div class="story-meta">
+              <span class="story-tag">☠️ Ölüm</span>
+              <span class="story-reads">11K okuma</span>
+            </div>
+            <h3 class="story-title">Son Fotoğraf</h3>
+            <p class="story-excerpt">Eski aile fotoğrafını incelerken arka planda yüzlerce yıllık giysiler içinde bir çocuk gördüm...</p>
+            <div class="story-footer">
+              <span class="author">💀 Gölge Kalem</span>
+              <span class="read-btn">Okumaya Devam →</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-glow"></div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- Alıntı Bölümü -->
+  <section class="quote-section">
+    <div class="quote-content">
+      <div class="quote-icon">❝</div>
+      <blockquote class="quote-text" id="quoteText">
+        Karanlık sizi aramıyor. Zaten orada, her zaman orada. Siz sadece fark etmiyordunuz.
+      </blockquote>
+      <cite class="quote-author" id="quoteAuthor">— Bilinmeyen</cite>
+      <button class="quote-btn" onclick="changeQuote()">Yeni Alıntı</button>
+    </div>
+  </section>
+
+  <!-- Galeri Bölümü -->
+  <section class="gallery-section" id="gallery">
+    <div class="section-header">
+      <div class="section-line"></div>
+      <h2 class="section-title">🕯️ Lanetli Galeri 🕯️</h2>
+      <div class="section-line"></div>
+    </div>
+    <p class="section-desc">Bu görüntüleri tek başınıza incelemeyin...</p>
+
+    <div class="gallery-grid">
+      <div class="gallery-item g-item-1" onclick="openGallery(0)">
+        <div class="gallery-overlay">
+          <span class="gallery-title">Terk Edilmiş Hastane</span>
+        </div>
+      </div>
+      <div class="gallery-item g-item-2" onclick="openGallery(1)">
+        <div class="gallery-overlay">
+          <span class="gallery-title">Lanetli Orman</span>
+        </div>
+      </div>
+      <div class="gallery-item g-item-3" onclick="openGallery(2)">
+        <div class="gallery-overlay">
+          <span class="gallery-title">Karanlık Koridor</span>
+        </div>
+      </div>
+      <div class="gallery-item g-item-4" onclick="openGallery(3)">
+        <div class="gallery-overlay">
+          <span class="gallery-title">Eski Mezarlık</span>
+        </div>
+      </div>
+      <div class="gallery-item g-item-5" onclick="openGallery(4)">
+        <div class="gallery-overlay">
+          <span class="gallery-title">Gece Yarısı Şapeli</span>
+        </div>
+      </div>
+      <div class="gallery-item g-item-6" onclick="openGallery(5)">
+        <div class="gallery-overlay">
+          <span class="gallery-title">Şeytan'ın Köprüsü</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sayaç Bölümü -->
+  <section class="timer-section">
+    <div class="timer-content">
+      <h2 class="timer-title">⏰ Bir Sonraki Lanetli Gece</h2>
+      <p class="timer-desc">Cadılar Bayramı'na kalan süre:</p>
+      <div class="countdown" id="countdown">
+        <div class="time-block">
+          <span class="time-num" id="days">00</span>
+          <span class="time-label">Gün</span>
+        </div>
+        <div class="time-sep">:</div>
+        <div class="time-block">
+          <span class="time-num" id="hours">00</span>
+          <span class="time-label">Saat</span>
+        </div>
+        <div class="time-sep">:</div>
+        <div class="time-block">
+          <span class="time-num" id="minutes">00</span>
+          <span class="time-label">Dakika</span>
+        </div>
+        <div class="time-sep">:</div>
+        <div class="time-block">
+          <span class="time-num" id="seconds">00</span>
+          <span class="time-label">Saniye</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- İletişim Bölümü -->
+  <section class="contact-section" id="contact">
+    <div class="section-header">
+      <div class="section-line"></div>
+      <h2 class="section-title">📬 Bize Ulaşın</h2>
+      <div class="section-line"></div>
+    </div>
+    <p class="section-desc">Korku hikayenizi paylaşmak ister misiniz? Cesaretin varsa...</p>
+
+    <div class="contact-wrapper">
+      <div class="contact-info">
+        <div class="contact-card">
+          <div class="contact-icon">📍</div>
+          <div class="contact-detail">
+            <h4>Adres</h4>
+            <p>Karanlık Sokak No:13, Lanetli Köy</p>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon">📧</div>
+          <div class="contact-detail">
+            <h4>E-posta</h4>
+            <p>karanlik@kapi.tr</p>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon">☎️</div>
+          <div class="contact-detail">
+            <h4>Telefon</h4>
+            <p>+90 666 666 66 66</p>
+          </div>
+        </div>
+      </div>
+
+      <form class="contact-form" id="contactForm" onsubmit="submitForm(event)">
+        <div class="form-group">
+          <input type="text" id="nameInput" placeholder="Adınız (eğer hâlâ varsa)" class="form-input" required />
+          <div class="input-glow"></div>
+        </div>
+        <div class="form-group">
+          <input type="email" id="emailInput" placeholder="E-posta adresiniz" class="form-input" required />
+          <div class="input-glow"></div>
+        </div>
+        <div class="form-group">
+          <select id="subjectSelect" class="form-input form-select" required>
+            <option value="">Konu Seçin</option>
+            <option value="hikaye">Hikaye Göndermek İstiyorum</option>
+            <option value="paranormal">Paranormal Deneyimim Var</option>
+            <option value="yardim">Yardım İstiyorum (Lanet?)</option>
+            <option value="diger">Diğer</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <textarea id="messageInput" placeholder="Mesajınızı buraya yazın... Kimse okumadan önce kaybolabilir." class="form-input form-textarea" rows="5" required></textarea>
+          <div class="input-glow"></div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" id="submitBtn">
+          <span class="btn-text">Mesajı Gönder 📩</span>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <span class="skull-icon">💀</span>
+        <span class="brand-text">KARANLIK KAPI</span>
+      </div>
+      <p class="footer-tagline">Karanlığa bir kez girdiniz mi, bir daha çıkamazsınız.</p>
+      <div class="footer-links">
+        <a href="#home" class="footer-link">Ana Sayfa</a>
+        <a href="#stories" class="footer-link">Hikayeler</a>
+        <a href="#gallery" class="footer-link">Galeri</a>
+        <a href="#contact" class="footer-link">İletişim</a>
+      </div>
+      <div class="footer-social">
+        <a href="#" class="social-btn" title="Instagram">📸</a>
+        <a href="#" class="social-btn" title="Twitter">🐦</a>
+        <a href="#" class="social-btn" title="YouTube">▶️</a>
+        <a href="#" class="social-btn" title="Discord">💬</a>
+      </div>
+      <p class="footer-copy">© 2024 Karanlık Kapı — Tüm ruhlar saklıdır.</p>
+    </div>
+  </footer>
+
+  <!-- Hikaye Modal -->
+  <div class="modal-overlay" id="storyModal" onclick="closeStory(event)">
+    <div class="modal-content" id="modalContent">
+      <button class="modal-close" onclick="closeStory()">✕</button>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Galeri Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+    <button class="lightbox-prev" onclick="prevImage(event)">‹</button>
+    <div class="lightbox-content" id="lightboxContent"></div>
+    <button class="lightbox-next" onclick="nextImage(event)">›</button>
+  </div>
+
+  <!-- Korku Uyarısı Popup -->
+  <div class="warning-overlay" id="warningOverlay">
+    <div class="warning-box">
+      <div class="warning-skull">💀</div>
+      <h2 class="warning-title">UYARI!</h2>
+      <p class="warning-text">Bu site aşırı korku içerikli materyaller barındırmaktadır. Kalp rahatsızlığı olanlar, hamile bireyler ve ruhsal bozukluğu olanlar için tavsiye edilmez.</p>
+      <p class="warning-text-small">Devam ederek bu uyarıyı kabul etmiş olursunuz.</p>
+      <div class="warning-buttons">
+        <button class="btn btn-primary" id="acceptBtn" onclick="acceptWarning()">⚔️ Kabul Ediyorum</button>
+        <button class="btn btn-ghost" onclick="rejectWarning()">🏃 Kaç!</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
